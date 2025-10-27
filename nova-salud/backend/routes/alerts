@@ -1,0 +1,19 @@
+const express = require('express');
+const router = express.Router();
+const {
+    getStockAlerts,
+    getExpirationAlerts,
+    getAlertsDashboard
+} = require('../controllers/alertController');
+
+const { authMiddleware } = require('../middleware/auth');
+
+// Aplicar middleware de autenticación
+router.use(authMiddleware);
+
+// Rutas de alertas
+router.get('/stock', getStockAlerts);
+router.get('/expiration', getExpirationAlerts);
+router.get('/dashboard', getAlertsDashboard);
+
+module.exports = router;
